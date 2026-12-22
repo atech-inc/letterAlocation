@@ -24,12 +24,12 @@ class LetterServiceTest {
 
     @Test
     void generatesAllocationLetter() throws Exception {
-        Person person = new Person("Sample", "Person", "08000000000",
-                "sample@example.com", "1 Sample Street", 2, "A1", null, 1,
-                new BigDecimal("100"), new BigDecimal("50"), null, "Foundation");
+        Person person = new Person("auta", "ayenajeyi", "08000000000",
+                "sample@example.com", "shen", 2, "45B", null, 1,
+                new BigDecimal("2550750.50"), new BigDecimal("50"), null, "Foundation");
         Person saved = personService.createPerson(person);
 
-        byte[] letter = letterService.generateLetter(saved.getPersonId(), LetterType.Allocation);
+        byte[] letter = letterService.generateLetter(saved.getPersonId(), LetterType.Acknowledgement);
 
         Files.write(Path.of("test-letter.docx"), letter);
     }

@@ -7,6 +7,7 @@ import com.abegyi.Letter_Allocation.repository.LetterRepository;
 import com.abegyi.Letter_Allocation.repository.PersonRepository;
 import org.springframework.stereotype.Service;
 
+import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
@@ -16,6 +17,10 @@ import java.util.Locale;
 import com.deepoove.poi.XWPFTemplate;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+
+import com.ibm.icu.text.RuleBasedNumberFormat;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 @Service
 public class LetterService {
@@ -30,7 +35,7 @@ public class LetterService {
     private String getTemplatePath(LetterType type){
        return switch (type){
             case Allocation -> "templates/ALLOCATION.docx";
-           case Acknowledgement -> null;
+           case Acknowledgement -> "templates/ACKNOWLEDGMENT.docx";
         };
     }
 
@@ -48,6 +53,8 @@ public class LetterService {
         data.put("fullName", fullName);
         data.put("contactAddress", address);
         data.put("houseNumber", person.getHouseNumberAllocated());
+        data.put("fullAmount", person.getFullAmount() == null ? "" : new DecimalFormat("#,##0.00").format(person.getFullAmount()));
+        data.put("amountInWords", amountInWords(person.getFullAmount()));
 
         return data;
     }
@@ -93,5 +100,29 @@ public class LetterService {
 
         // 7. return the file
         return content;
+    }
+
+
+    private String amountInWords(BigDecimal amount) {
+        if (amount == null) {
+            return "";
+        }
+
+        RuleBasedNumberFormat words =
+                new RuleBasedNumberFormat(Locale.UK, RuleBasedNumberFormat.SPELLOUT);
+        String rule = "%spellout-numbering-verbose";   // includes "and"
+
+        BigDecimal rounded = amount.setScale(2, RoundingMode.HALF_UP);
+        long naira = rounded.longValue();
+        int kobo = rounded.remainder(BigDecimal.ONE).movePointRight(2).intValue();
+
+        String result = words.format(naira, rule) + " naira";
+        if (kobo > 0) {
+            result += ", " + words.format(kobo, rule) + " kobo";
+        }
+        result += " only";
+
+        // capital first letter
+        return Character.toUpperCase(result.charAt(0)) + result.substring(1);
     }
 }
