@@ -1,0 +1,36 @@
+package com.abegyi.Letter_Allocation;
+
+import com.abegyi.Letter_Allocation.entity.Person;
+import com.abegyi.Letter_Allocation.enums.LetterType;
+import com.abegyi.Letter_Allocation.service.LetterService;
+import com.abegyi.Letter_Allocation.service.PersonService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+// uses a temporary database, so your real one isn't touched
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:test")
+class LetterServiceTest {
+
+    @Autowired
+    private PersonService personService;
+
+    @Autowired
+    private LetterService letterService;
+
+    @Test
+    void generatesAllocationLetter() throws Exception {
+        Person person = new Person("Sample", "Person", "08000000000",
+                "sample@example.com", "1 Sample Street", 2, "A1", null, 1,
+                new BigDecimal("100"), new BigDecimal("50"), null, "Foundation");
+        Person saved = personService.createPerson(person);
+
+        byte[] letter = letterService.generateLetter(saved.getPersonId(), LetterType.Allocation);
+
+        Files.write(Path.of("test-letter.docx"), letter);
+    }
+}
