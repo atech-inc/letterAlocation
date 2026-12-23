@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface LetterRepository extends JpaRepository<Letter, Integer> {
     List<Letter> findByPersonPersonId(Integer personId);
+    void deleteByPersonPersonId(Integer personId);
 }

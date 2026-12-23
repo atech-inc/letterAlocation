@@ -2,6 +2,7 @@ package com.abegyi.Letter_Allocation.service;
 
 import com.abegyi.Letter_Allocation.entity.Letter;
 import com.abegyi.Letter_Allocation.entity.Person;
+import com.abegyi.Letter_Allocation.enums.Gender;
 import com.abegyi.Letter_Allocation.enums.LetterType;
 import com.abegyi.Letter_Allocation.repository.LetterRepository;
 import com.abegyi.Letter_Allocation.repository.PersonRepository;
@@ -49,12 +50,23 @@ public class LetterService {
 
         String address = person.getContactAddress() == null ? "" : person.getContactAddress();
 
+        String salutation;
+        if(person.getGender() == Gender.Male){
+            salutation = "Sir";
+        } else if (person.getGender() == Gender.Female) {
+            salutation = "Ma";
+        }else{
+            salutation = "Sir/Ma";
+        }
+
         data.put("letterDate", today);
         data.put("fullName", fullName);
         data.put("contactAddress", address);
         data.put("houseNumber", person.getHouseNumberAllocated());
         data.put("fullAmount", person.getFullAmount() == null ? "" : new DecimalFormat("#,##0.00").format(person.getFullAmount()));
         data.put("amountInWords", amountInWords(person.getFullAmount()));
+        data.put("state", person.getState());
+        data.put("salutation", salutation);
 
         return data;
     }
@@ -76,7 +88,7 @@ public class LetterService {
         return output.toByteArray();
     }
 
-    public byte[] generateLetter(Integer personId, LetterType type) throws IOException {
+    public Letter generateLetter(Integer personId, LetterType type) throws IOException {
         // 1. find the person
         Person exist = personRepository.findById(personId)
                 .orElseThrow(() -> new IllegalArgumentException("Person not found"));
@@ -95,11 +107,7 @@ public class LetterService {
         letter.setFileName(buildFileName(exist, type));
         letter.setFileContent(content);
 
-        // 6. save it
-        letterRepository.save(letter);
-
-        // 7. return the file
-        return content;
+        return letterRepository.save(letter);
     }
 
 

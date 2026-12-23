@@ -1,6 +1,6 @@
 package com.abegyi.Letter_Allocation.enums;
 
 public enum Verification {
-    Verify,
+    Verified,
     Not_verified;
 }

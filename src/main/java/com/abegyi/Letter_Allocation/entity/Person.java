@@ -1,5 +1,6 @@
 package com.abegyi.Letter_Allocation.entity;
 
+import com.abegyi.Letter_Allocation.enums.Gender;
 import com.abegyi.Letter_Allocation.enums.Verification;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
@@ -26,6 +27,10 @@ public class Person {
     private String email;
     private String contactAddress;
 
+    private String state;
+    @Enumerated(EnumType.STRING)
+    private Gender gender;
+
     private Integer houseType;
     @Column(unique = true, nullable = false)
     private String houseNumberAllocated;
@@ -49,12 +54,14 @@ public class Person {
 
     public Person(){}
 
-    public Person(String firstName, String lastName, String phoneNumber, String email, String contactAddress, Integer houseType, String houseNumberAllocated, String oldAllocatedNumber, Integer approvedNumber, BigDecimal fullAmount, BigDecimal amountPaid,  Verification verification, String levelOfWork) {
+    public Person(String firstName, String lastName, String phoneNumber, String email, String contactAddress, Gender gender, String state, Integer houseType, String houseNumberAllocated, String oldAllocatedNumber, Integer approvedNumber, BigDecimal fullAmount, BigDecimal amountPaid,  Verification verification, String levelOfWork) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.phoneNumber = phoneNumber;
         this.email = email;
         this.contactAddress = contactAddress;
+        this.gender = gender;
+        this.state = state;
         this.houseType = houseType;
         this.houseNumberAllocated = houseNumberAllocated;
         this.oldAllocatedNumber = oldAllocatedNumber;
@@ -112,6 +119,22 @@ public class Person {
 
     public void setContactAddress(String contactAddress) {
         this.contactAddress = contactAddress;
+    }
+
+    public Gender getGender(){
+        return gender;
+    }
+
+    public void setGender(Gender gender){
+        this.gender = gender;
+    }
+
+    public String getState(){
+        return state;
+    }
+
+    public void setState(String state){
+        this.state = state;
     }
 
     public Integer getHouseType() {

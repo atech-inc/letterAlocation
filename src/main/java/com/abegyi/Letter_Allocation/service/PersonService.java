@@ -1,17 +1,22 @@
     package com.abegyi.Letter_Allocation.service;
 
     import com.abegyi.Letter_Allocation.entity.Person;
+    import com.abegyi.Letter_Allocation.repository.LetterRepository;
     import com.abegyi.Letter_Allocation.repository.PersonRepository;
     import org.springframework.stereotype.Service;
+    import com.abegyi.Letter_Allocation.repository.LetterRepository;
+    import org.springframework.transaction.annotation.Transactional;
 
     import java.util.List;
 
     @Service
     public class PersonService {
         private final PersonRepository personRepository;
+        private final LetterRepository letterRepository;
 
-        public PersonService(PersonRepository personRepository){
+        public PersonService(PersonRepository personRepository, LetterRepository letterRepository){
             this.personRepository = personRepository;
+            this.letterRepository = letterRepository;
         }
 
         ///// ========= METHOD TO FETCH EVERY PERSON ======= /////////////////
@@ -104,6 +109,8 @@
             existing.setFullAmount(person.getFullAmount());
             existing.setAmountPaid(person.getAmountPaid());
             existing.setContactAddress(person.getContactAddress());
+            existing.setGender(person.getGender());
+            existing.setState(person.getState());
             existing.setVerification(person.getVerification());
             existing.setLevelOfWork(person.getLevelOfWork());
 
@@ -111,9 +118,11 @@
         }
 
         ////// ======= DELETE A PERSON ======= //////////
+        @Transactional
         public void deletePerson(Integer id){
             Person person = getPersonById(id);
-             personRepository.delete(person);
+            letterRepository.deleteByPersonPersonId(id);   // letters first
+            personRepository.delete(person);
         }
 
 

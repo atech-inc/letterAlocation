@@ -28,6 +28,7 @@ public class Letter {
     private String fileName;
 
     @Lob
+    @Column(length = 16777215)
     private byte[] fileContent;
 
     public Letter(){}
