@@ -20,7 +20,7 @@ public class ExcelService {
     private static final List<String> HEADINGS = List.of(
             "full name", "phone number", "house type", "house number allocation","state",
             "approved number", "emails", "contact address", "full amount",
-            "amount paid", "verified status", "level of work", "old allocation", "sex");
+            "amount paid", "verified status", "level of work", "old allocation", "sex", "reference");
 
     private final PersonRepository personRepository;
     private final Validator validator;
@@ -91,7 +91,7 @@ public class ExcelService {
                         p.getHouseType(), p.getHouseNumberAllocated(), p.getState(), p.getApprovedNumber(),
                         p.getEmail(), p.getContactAddress(), p.getFullAmount(), p.getAmountPaid(),
                         p.getVerification() == Verification.Verified ? "Verified" : "Not verified",
-                        p.getLevelOfWork(), p.getOldAllocatedNumber(), p.getGender()
+                        p.getLevelOfWork(), p.getOldAllocatedNumber(), p.getGender(), p.getReferenceType()
                 };
 
                 Row row = sheet.createRow(rowNumber++);
@@ -166,6 +166,27 @@ public class ExcelService {
             case "f", "female" -> Gender.Female;
             case "" -> null;
             default -> throw new IllegalArgumentException("Unknown sex: " + sex);
+        });
+
+        String reference = readCell(row, columns.get("reference")).toLowerCase();
+
+// reference is blank: work it out from level of work
+        if (reference.isEmpty()) {
+            String work = readCell(row, columns.get("level of work")).toLowerCase();
+            reference = switch (work) {
+                case "land" -> "land";
+                case "building", "roofing", "plastering" -> "building";   // examples only
+                case "formwork" -> "formwork";
+                default -> "";   // unknown: leave it for her to choose
+            };
+        }
+
+        p.setReferenceType(switch (reference) {
+            case "land" -> "Land";
+            case "building" -> "Building";
+            case "formwork" -> "Formwork";
+            case "" -> null;
+            default -> throw new IllegalArgumentException("Unknown reference: " + reference);
         });
 
         return p;

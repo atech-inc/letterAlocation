@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Person details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header('add')}"></div>
+  <ol class="stepper">
+        <li><b>1</b><span>Personal</span></li>
+        <li><b>2</b><span>House</span></li>
+        <li><b>3</b><span>Payment</span></li>
+        <li><b>4</b><span>Progress</span></li>
+    </ol>
+<main class="formWrap">
+    <div class="formIcon"><img th:src="@{/icons/user-add.png}" alt=""></div>
+    <h1 th:text="${person.personId == null} ? 'Add person' : 'Edit person'">Add person</h1>
+
+  
+
+    <div class="formError" th:if="${error}" th:text="${error}"></div>
+
+    <form id="personForm" method="post" th:object="${person}"
+          th:action="${person.personId == null} ? @{/people/save} : @{/people/{id}/edit(id=${person.personId})}">
+
+        <div class="formError" th:if="${#fields.hasErrors('*')}">
+            <div th:each="e : ${#fields.detailedErrors()}" th:text="|${e.fieldName}: ${e.message}|"></div>
+        </div>
+
+        <fieldset class="step">
+            <label>First name <input th:field="*{firstName}" required></label>
+            <label>Last name <input th:field="*{lastName}" required></label>
+            <label>Sex
+                <select th:field="*{gender}">
+                    <option value="">Choose</option>
+                    <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+                </select>
+            </label>
+            <label>State <input th:field="*{state}"></label>
+            <label>Phone <input type="tel" th:field="*{phoneNumber}" required></label>
+            <label>Email <input type="email" th:field="*{email}"></label>
+            <label class="full">Contact address <textarea th:field="*{contactAddress}" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+            <label class="full">House type
+                <select th:field="*{houseType}">
+                    <option value="">Choose</option>
+                    <option th:each="n : ${#numbers.sequence(1, 5)}" th:value="${n}" th:text="|${n} bedroom|"></option>
+                </select>
+            </label>
+            <label>House number <input th:field="*{houseNumberAllocated}" required></label>
+            <label>Old house number <input th:field="*{oldAllocatedNumber}"></label>
+            <label class="full">Approved number <input type="number" th:field="*{approvedNumber}" required></label>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+            <label>Full amount (₦) <input type="number" min="0" step="0.01" th:field="*{fullAmount}" required></label>
+            <label>Amount paid (₦) <input type="number" min="0" step="0.01" th:field="*{amountPaid}" required></label>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+            <label class="full" th:if="${person.personId != null}">Status
+                <select th:field="*{verification}">
+                    <option th:each="v : ${verification}" th:value="${v}" th:text="${v.name().replace('_', ' ')}"></option>
+                </select>
+            </label>
+            <label class="full">Level of work <input th:field="*{levelOfWork}"></label>
+        </fieldset>
+
+        <div class="formActions">
+            <button type="button" id="back" class="ghost">‹ Back</button>
+            <button type="button" id="next" class="primary">Next</button>
+            <button type="submit" id="save" class="primary">+ Save person</button>
+        </div>
+        <a class="cancelLink" th:href="@{/people}">Cancel</a>
+    </form>
+</main>
+
+<script th:src="@{/js/form.js}"></script>
+</body>
+</html>

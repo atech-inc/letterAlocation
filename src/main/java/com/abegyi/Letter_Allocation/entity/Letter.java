@@ -31,13 +31,19 @@ public class Letter {
     @Column(length = 16777215)
     private byte[] fileContent;
 
+
+    private String referenceType;
+    private String referenceCode;
+
     public Letter(){}
 
-    public Letter(Person person, LetterType letterType, String fileName, byte[] fileContent) {
+    public Letter(Person person, LetterType letterType, String fileName, byte[] fileContent, String referenceType, String referenceCode) {
         this.person = person;
         this.letterType = letterType;
         this.fileName = fileName;
         this.fileContent = fileContent;
+        this.referenceType = referenceType;
+        this.referenceCode = referenceCode;
     }
 
     public Integer getLetterId() {
@@ -86,5 +92,21 @@ public class Letter {
 
     public void setFileContent(byte[] fileContent) {
         this.fileContent = fileContent;
+    }
+
+    public String getReferenceType() {
+        return referenceType;
+    }
+
+    public void setReferenceType(String referenceType) {
+        this.referenceType = referenceType;
+    }
+
+    public String getReferenceCode() {
+        return referenceCode;
+    }
+
+    public void setReferenceCode(String referenceCode) {
+        this.referenceCode = referenceCode;
     }
 }

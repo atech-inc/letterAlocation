@@ -10,7 +10,7 @@
     import java.util.List;
 
     @Service
-    public class PersonService {
+    public class    PersonService {
         private final PersonRepository personRepository;
         private final LetterRepository letterRepository;
 
@@ -113,6 +113,7 @@
             existing.setState(person.getState());
             existing.setVerification(person.getVerification());
             existing.setLevelOfWork(person.getLevelOfWork());
+            existing.setReferenceType(person.getReferenceType());
 
             return personRepository.save(existing);
         }

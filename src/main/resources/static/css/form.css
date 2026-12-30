@@ -1,0 +1,81 @@
+:root { --green: #013D2B; }
+[hidden] { display: none !important; }
+
+.formLayout { display: grid; grid-template-columns: 220px minmax(0, 620px); gap: 72px; justify-content: center; padding: 32px 24px; }
+
+.side { position: sticky; top: 24px; align-self: start; }
+.side h1 { font-size: 26px; color: var(--green); margin-bottom: 32px; }
+
+.stepper { list-style: none; }
+.stepper span{font-weight: 600;}
+.stepper li { position: relative; display: flex; align-items: center; gap: 12px; padding-bottom: 36px; font-size: 14px; font-weight: 700; color: #999; }
+.stepper b { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid #bbb; border-radius: 50%; font-size: 12px; }
+.stepper li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 34px; bottom: 4px; width: 4px; border-radius: 4px; background: #ccc; }
+.stepper .current, .stepper .done { color: var(--green); }
+.stepper .current b { border-color: var(--green); }
+.stepper .done b { border-color: var(--green); background: var(--green); color: #fff; }
+.stepper li.done::after { background: var(--green); }
+
+.step { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border: 0; min-width: 0; }
+.step h2 { grid-column: 1 / -1; font-size: 22px; font-weight: 500; text-transform: capitalize;}
+.step label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #555; }
+.step .full { grid-column: 1 / -1; }
+.step input, .step select, .step textarea { width: 100%; padding: 8px 0; border: 0; border-bottom: 1.5px solid #bbb; border-radius: 0; background: transparent; font-size: 15px; color: #111; }
+.step input:focus, .step select:focus, .step textarea:focus { outline: 0; border-bottom: 2px solid var(--green); }
+.step textarea { resize: vertical; }
+.step ::placeholder { color: #999; font-weight: 400; }
+
+.formActions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 36px; }
+.formActions button { height: 44px; padding: 0 32px; border-radius: 99px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ghost { background: transparent; border: 1px solid #bbb; }
+.primary { border: 0; background: var(--green); color: #fff; }
+.cancelLink { margin-right: auto; color: #666; text-decoration: none; }
+.formError { margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; background: #fee2e2; color: #991b1b; }
+
+@media (max-width: 720px) {
+    .formLayout { grid-template-columns: 1fr; gap: 24px; }
+    .side { position: static; }
+    .step label { grid-column: 1 / -1; }
+}
+
+
+/* longer gap between steps = taller line */
+.stepper li { padding-bottom: 64px; transition: color 0.3s; }
+.stepper li:last-child { padding-bottom: 0; }
+
+/* thinner line: ::after is the grey track, ::before is the green fill */
+.stepper li:not(:last-child)::before,
+.stepper li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 34px;
+    bottom: 4px;
+    width: 2px;
+    border-radius: 2px;
+}
+.stepper li.done::after { background: #ccc; }
+.stepper li:not(:last-child)::before {
+    background: var(--green);
+    z-index: 1;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.5s ease;
+}
+.stepper li.done:not(:last-child)::before { transform: scaleY(1); }
+
+/* circles fade to their new colour, and the current one pulses */
+.stepper b { transition: background 0.3s, border-color 0.3s, color 0.3s; }
+.stepper .current b { animation: pulse 1.6s ease-out infinite; }
+
+@keyframes pulse {
+    from { box-shadow: 0 0 0 0 rgba(1, 61, 43, 0.35); }
+    to   { box-shadow: 0 0 0 10px rgba(1, 61, 43, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stepper .current b { animation: none; }
+    .stepper li::before { transition: none; }
+}
+
+.amountPreview{ min-height: 20px; font-size: 14px; font-weight: 700; color: var(--green); }

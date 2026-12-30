@@ -52,9 +52,11 @@ public class Person {
     @OneToMany(mappedBy = "person")
     private List<Letter> letter;
 
+    private String referenceType;
+
     public Person(){}
 
-    public Person(String firstName, String lastName, String phoneNumber, String email, String contactAddress, Gender gender, String state, Integer houseType, String houseNumberAllocated, String oldAllocatedNumber, Integer approvedNumber, BigDecimal fullAmount, BigDecimal amountPaid,  Verification verification, String levelOfWork) {
+    public Person(String firstName, String lastName, String phoneNumber, String email, String contactAddress, Gender gender, String state, Integer houseType, String houseNumberAllocated, String oldAllocatedNumber, Integer approvedNumber, BigDecimal fullAmount, BigDecimal amountPaid,  Verification verification, String levelOfWork, String referenceType) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.phoneNumber = phoneNumber;
@@ -70,6 +72,7 @@ public class Person {
         this.amountPaid = amountPaid;
         this.verification = verification;
         this.levelOfWork = levelOfWork;
+        this.referenceType = referenceType;
    }
 
 
@@ -217,5 +220,13 @@ public class Person {
 
     public void setLetter(List<Letter> letter) {
         this.letter = letter;
+    }
+
+    public String getReferenceType() {
+        return referenceType;
+    }
+
+    public void setReferenceType(String referenceType) {
+        this.referenceType = referenceType;
     }
 }

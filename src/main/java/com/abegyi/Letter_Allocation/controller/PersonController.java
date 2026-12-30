@@ -100,4 +100,12 @@ public class PersonController {
         redirectAttributes.addFlashAttribute("success", "person deleted");
         return "redirect:/people";
     }
+
+    @GetMapping("/test")
+    public String test(Model model) {
+        model.addAttribute("person", new Person());
+        model.addAttribute("genders", Gender.values());
+        loadDropdowns(model);
+        return "people/test";
+    }
 }

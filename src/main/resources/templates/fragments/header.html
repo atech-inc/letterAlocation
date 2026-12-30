@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Title</title>
+</head>
+<body>
+<header th:fragment="header(active)">
+   <div class="left">
+    <img class="brand" th:src="@{/icons/logo.png}" alt="Logo">
+    <form class="search" th:action="@{/people}" method="get">
+        <input id="search" type="search" name="search" th:value="${search}"
+               placeholder="Search..." aria-label="Search people">
+        <label for="search" title="Search">
+            <img th:src="@{/icons/search.png}" alt="serach">
+        </label>
+    </form>
+</div>
+    <div class="right">
+        <nav>
+            <ul>
+                <li>
+                    <a th:href="@{/people}" th:classappend="${active == 'people'} ? 'active'" title="People">
+                        <img th:src="@{/icons/users.png}" alt=""><p>People</p>
+                    </a>
+                </li>
+                <li class="divided">
+                    <a th:href="@{/excel/import}" th:classappend="${active == 'import'} ? 'active'" title="Import">
+                        <img th:src="@{/icons/file-import.png}" alt=""><p>Import</p>
+                    </a>
+                </li>
+                <li class="divided">
+                    <a th:href="@{/people/new}" th:classappend="${active == 'add'} ? 'active'" title="Add person">
+                        <img th:src="@{/icons/user-add.png}" alt=""><p>Add person</p>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

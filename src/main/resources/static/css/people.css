@@ -1,0 +1,150 @@
+.topHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 32px 16px 16px;
+    border-bottom: 1px solid #71717318;
+}
+
+.topHeader h1 { font-size: 32px; font-weight: 600; color: #111; }
+.topHeader p  { color: #717173; margin-top: 2px; }
+
+.cta { display: flex; gap: 10px; }
+
+.mainBtn,
+.secBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.mainBtn {
+    padding: 0 20px;
+    background: #013D2B; 
+    color: #fff; 
+    font-weight: 500; 
+    font-size: 1rem;
+}
+.mainBtn:hover { background: #333; }
+
+.secBtn { width: 46px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+.secBtn:hover { background: #f4f4f4; }
+
+.mainBtn img,
+.secBtn img {
+     width: 16px;
+    }
+
+.mainBtn img {
+     filter: brightness(0) invert(1); 
+    }   /* white icon */
+.secBtn img  {
+     filter: brightness(0); opacity: 0.56;
+     }
+
+/* Space around the table, and sideways scrolling with a rounded border */
+.peopleTable {
+     padding: 24px; 
+    }
+.tableScroll {
+    overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 12px; 
+}
+
+/* Join cell borders, and keep text on one line */
+.peopleTable table { 
+    width: 100%;
+     border-collapse: collapse; 
+     white-space: nowrap; 
+    }
+.peopleTable th, .peopleTable td {
+     padding: 12px 16px;
+     text-align: left;
+     border-bottom: 1px solid #e5e7eb;
+     /* background: #fff; */
+     }
+.peopleTable th {
+     /* background: #f9fafb; */
+     font-size: 13px; 
+    }
+
+/* Long text (address, level of work) may wrap onto more lines */
+.peopleTable .wrap { white-space: normal; min-width: 200px; }
+
+
+
+/* Verified / not verified pills */
+.badge { padding: 4px 10px; border-radius: 99px; font-size: 12px; }
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.no { background: #fee2e2; color: #991b1b; }
+
+/* The ⋮ button */
+.moreBtn { border: 0; background: none; font-size: 20px; cursor: pointer; padding: 4px 10px; }
+
+/* The dropdown box; "fixed" stops the scrolling table from cutting it off */
+.rowMenu { position: fixed; inset: auto; margin: 0; padding: 6px; min-width: 210px; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+
+/* Make links and buttons inside the menu look the same */
+.rowMenu a, .rowMenu button { display: block; width: 100%; box-sizing: border-box; padding: 9px 12px; border: 0; background: none; text-align: left; font: inherit; color: inherit; text-decoration: none; cursor: pointer; }
+.rowMenu a:hover, .rowMenu button:hover { background: #f3f4f6; }
+.rowMenu .danger { color: #b91c1c; }
+
+
+
+.details { margin: auto; width: min(560px, 92vw); max-height: 90vh; border: 0; border-radius: 20px; white-space: normal; }
+.details::backdrop { background: rgba(0, 0, 0, .4); }
+.detailsHead { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #eee; }
+.closeBtn { border: 0; background: none; font-size: 18px; cursor: pointer; }
+.details dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 24px; }
+.details dt { font-size: 12px; color: #717173; }
+.details dd { font-weight: 500; overflow-wrap: anywhere; }
+.detailsActions { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px; border-top: 1px solid #eee; }
+.detailsActions button { height: 46px; padding: 0 16px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; cursor: pointer; }
+.detailsActions .danger { color: #b91c1c; }
+
+.peopleTable table { font-size: 13px; }
+.peopleTable th { font-size: 12px; }
+.peopleTable th, .peopleTable td { padding: 10px 12px; }
+
+.nameCell {
+    display: block;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.addressCell {
+    display: block;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.message { margin: 16px 24px 0; padding: 12px 16px; border-radius: 12px; }
+.message.ok { background: #dcfce7; color: #166534; }
+.message.no { background: #fee2e2; color: #991b1b; }
+
+
+.peopleTable td.emptyCell {
+    position: static;          /* undo the pinned-column rule */
+    text-align: center;
+    padding: 48px 16px;
+    border-bottom: 0;
+    color: #717173;
+}
+
+.emptyCell img {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    margin: 0 auto 12px;       /* centres the image */
+    opacity: 0.7;
+}

@@ -6,6 +6,7 @@ import com.abegyi.Letter_Allocation.service.LetterService;
 import org.springframework.http.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -33,5 +34,11 @@ public class LetterController {
                 .contentType(MediaType.parseMediaType(
                         "application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
                 .body(letter.getFileContent());
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public String handle(IllegalArgumentException e, RedirectAttributes redirect) {
+        redirect.addFlashAttribute("error", e.getMessage());
+        return "redirect:/people";
     }
 }
